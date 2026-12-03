@@ -1,0 +1,87 @@
+/*
+ * Tailwind v4 without preflight: the original Webflow normalize (webflow.css)
+ * stays in charge of base styles so the clone renders pixel-identical.
+ * Utilities and design tokens are available for new work.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-ink: #f5f0e6;
+  --color-ink-dim: #f5f0e6b8;
+  --color-ink-faint: #f5f0e633;
+  --color-accent: #d4f25a;
+  --color-sun: #ff8a5c;
+  --color-online: #5ee08f;
+  --color-outline: #14120f;
+  --color-paper: #f5efe3;
+  --color-paper-mist: #e3dccd;
+  --color-paper-ink: #1b1915;
+  --color-paper-body: #3f3a32;
+  --color-paper-dim: #5e594f;
+  --color-glass: #06070c40;
+  --color-nav-glass: #06070cc7;
+  --color-menu: #0a0c1ef5;
+
+  --color-scene-intro: #1f3a33;
+  --color-scene-hello: #b9492b;
+  --color-scene-products: #2b3f96;
+  --color-scene-years: #1b1916;
+  --color-scene-beliefs: #25221e;
+  --color-scene-city: #155a5e;
+  --color-scene-ventures: #3f2b22;
+  --color-scene-work: #3a421f;
+  --color-scene-clients: #2a2540;
+  --color-scene-kind-words: #6e2b36;
+  --color-scene-footer: #131210;
+
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-serif: "Bodoni Moda", serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 992px;
+}
+
+/*
+ * FOUC guard (from the original page <style>): animated elements stay hidden
+ * until the GSAP interactions have set their start states (html.w-mod-ix3).
+ */
+html.w-mod-js:not(.w-mod-ix3)
+  :is(
+    .tb_drawer, .tb_nav-bg, .tb_layer-hello, .tb_layer-beliefs, .tb_layer-years, .tb_layer-kind, .tb_layer-city,
+    .tb_layer-ventures, .tb_layer-clients, .tb_layer-work, .tb_layer-products, .tb_layer-contact, .tb_prod-big,
+    .tb_cards, .tb_tcard-back, .tb_tcard-back2, .tb_prod-copy, .tb_hello-word, .tb_hello-copy,
+    .tb_belief-1 .tb_belief-title, .tb_belief-1 .tb_belief-copy, .tb_belief-2 .tb_belief-title,
+    .tb_belief-2 .tb_belief-copy, .tb_belief-3 .tb_belief-title, .tb_belief-3 .tb_belief-copy,
+    .tb_belief-4 .tb_belief-title, .tb_belief-4 .tb_belief-copy, .tb_strike-line, .tb_belief-5 .tb_belief-copy,
+    .tb_strip-10, .tb_strip-40, .tb_strip-4, .tb_strip-60, .tb_strip-20, .tb_years-sub, .tb_stats, .tb_sun,
+    .tb_rider, .tb_wheel-back, .tb_wheel-front, .tb_rail-fill, .tb_rail-move
+  ) {
+  visibility: hidden !important;
+}
+
+@media not all and (prefers-reduced-motion: reduce) {
+  html.w-mod-js:not(.w-mod-ix3)
+    :is(
+      .tb_proj, .tb_kicker, .tb_inspect, .tb_intro-split, .tb_portrait-img, .tb_tee-role, .tb_tee-line,
+      .tb_client-logo, .tb_mq-row-b
+    ) {
+    visibility: hidden !important;
+  }
+}
+
+@media (min-width: 768px) and (not (prefers-reduced-motion: reduce)) {
+  html.w-mod-js:not(.w-mod-ix3) :is(.tb_strip-ven, .tb_bar-fill) {
+    visibility: hidden !important;
+  }
+}
